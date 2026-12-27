@@ -6,6 +6,9 @@ import { Header } from "@/components/header"
 import { siteIsIndexable } from "@/lib/site"
 
 export const metadata: Metadata = {
+  verification: {
+    google: "mhqW4_C1IVgJbsUGMswL-zTEI0qp7g5FzFxKU95PTaM",
+  },
   robots: siteIsIndexable ? undefined : { index: false, follow: true },
 }
 
