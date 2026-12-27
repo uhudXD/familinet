@@ -1,0 +1,79 @@
+import type { Metadata } from "next"
+
+const configuredUrl = new URL(
+  process.env.SITE_URL || "https://familinet.vercel.app"
+)
+
+if (
+  configuredUrl.protocol !== "https:" ||
+  configuredUrl.pathname !== "/" ||
+  configuredUrl.search ||
+  configuredUrl.hash ||
+  configuredUrl.username ||
+  configuredUrl.password
+) {
+  throw new Error("SITE_URL must be the public HTTPS origin without a path.")
+}
+
+export const siteOrigin = configuredUrl.origin
+
+export const siteIsIndexable =
+  process.env.NODE_ENV === "production" &&
+  (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production")
+
+const pages = {
+  "/": {
+    title: "Internet Rumah Terjangkau | Familinet",
+    description:
+      "Temukan paket internet rumah Familinet untuk seisi keluarga. Bandingkan kecepatan dan harga bulanan, lalu tanyakan ketersediaan pemasangan.",
+  },
+  "/paket": {
+    title: "Paket Internet Rumah dan Voucher Wi-Fi | Familinet",
+    description:
+      "Bandingkan harga dan kecepatan paket internet rumah Familinet, atau pilih voucher Wi-Fi sesuai durasi yang Anda butuhkan.",
+  },
+  "/tentang-kami": {
+    title: "Tentang Kami | Familinet",
+    description:
+      "Kenali Familinet, penyedia internet rumah dan mitra Timor Lintas Nusantara, serta visi dan misi kami dalam melayani pelanggan.",
+  },
+  "/bantuan": {
+    title: "Pusat Bantuan | Familinet",
+    description:
+      "Temukan solusi gangguan Wi-Fi, informasi tagihan dan pemasangan, serta cara menghubungi tim bantuan Familinet.",
+  },
+}
+
+export const indexablePaths = Object.keys(pages)
+
+export function pageMetadata(path: keyof typeof pages): Metadata {
+  const { title, description } = pages[path]
+  const url = new URL(path, siteOrigin).href
+  const image = {
+    url: new URL("/images/about-familinet.webp", siteOrigin).href,
+    width: 840,
+    height: 560,
+    alt: "Ilustrasi keluarga menggunakan internet rumah Familinet",
+  }
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "id_ID",
+      siteName: "Familinet",
+      title,
+      description,
+      url,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  }
+}
