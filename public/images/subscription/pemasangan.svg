@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160" viewBox="0 0 320 160" fill="none">
+  <defs>
+    <linearGradient id="calendar" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#f9fcff"/>
+      <stop offset="1" stop-color="#deebff"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="162" cy="140" rx="109" ry="9" fill="#d7e7fd"/>
+  <path d="M74 70 117 35l43 35v54H74V70Z" fill="#c6e0ff"/>
+  <path d="m66 74 51-42 51 42" stroke="#70a5f4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M99 83h20v38H99z" fill="#a1caff"/>
+  <rect x="130" y="30" width="106" height="101" rx="14" fill="url(#calendar)" stroke="#8db8ff" stroke-width="2"/>
+  <path d="M130 44a14 14 0 0 1 14-14h78a14 14 0 0 1 14 14v13H130V44Z" fill="#3970ef"/>
+  <path d="M155 23v18m56-18v18" stroke="#1d49c9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M145 73h72m-72 14h72m-72 14h57m-43-36v43m17-43v43m17-43v33m17-33v22" stroke="#b0cdf5" stroke-width="2"/>
+  <circle cx="223" cy="108" r="22" fill="#2455df" stroke="#f9fcff" stroke-width="3"/>
+  <path d="m213 108 7 7 12-14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M59 100h12m-6-6v12m180-50h12m-6-6v12" stroke="#76a9f7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

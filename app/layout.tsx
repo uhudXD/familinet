@@ -1,15 +1,13 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { Footer } from "@/components/footer"
+import { Header } from "@/components/header"
+import { siteIsIndexable } from "@/lib/site"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+export const metadata: Metadata = {
+  robots: siteIsIndexable ? undefined : { index: false, follow: true },
+}
 
 export default function RootLayout({
   children,
@@ -18,12 +16,14 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      lang="id"
+      data-scroll-behavior="smooth"
+      className="antialiased motion-safe:scroll-smooth"
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body id="top" className="flex min-h-svh flex-col">
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   )

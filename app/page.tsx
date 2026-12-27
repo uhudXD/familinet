@@ -1,19 +1,63 @@
-import { Button } from "@/components/ui/button"
+import { Suspense } from "react"
+
+import { pageMetadata, siteIsIndexable, siteOrigin } from "@/lib/site"
+import { ClosingCta } from "@/sections/shared/closing-cta"
+import { Faq } from "@/sections/home/faq"
+import { Hero } from "@/sections/home/hero"
+import { Pricing } from "@/sections/shared/pricing"
+import { SubscriptionSteps } from "@/sections/home/subscription-steps"
+
+export const metadata = pageMetadata("/")
 
 export default function Page() {
+  const structuredData =
+    siteIsIndexable
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${siteOrigin}/#organization`,
+              name: "Familinet",
+              url: `${siteOrigin}/`,
+              logo: `${siteOrigin}/logo/familinet-underline.svg`,
+            },
+            {
+              "@type": "WebSite",
+              name: "Familinet",
+              url: `${siteOrigin}/`,
+              inLanguage: "id",
+              publisher: { "@id": `${siteOrigin}/#organization` },
+            },
+          ],
+        }
+      : null
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <main className="page-content">
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      <Hero />
+      <Suspense
+        fallback={<div aria-hidden="true" className="h-[29rem] md:h-[30rem]" />}
+      >
+        <Pricing />
+      </Suspense>
+      <Suspense>
+        <SubscriptionSteps />
+      </Suspense>
+      <Suspense>
+        <Faq />
+      </Suspense>
+      <Suspense>
+        <ClosingCta />
+      </Suspense>
+    </main>
   )
 }

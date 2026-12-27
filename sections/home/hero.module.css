@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: exit) {
+    .banner {
+      view-timeline-name: --hero-banner;
+    }
+
+    .bannerImage {
+      animation: parallax linear both;
+      animation-timeline: --hero-banner;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes parallax {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
