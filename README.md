@@ -35,10 +35,11 @@ Pastikan kode, `pnpm-lock.yaml`, aset di `public`, dan komponen di `sections` ma
 2. Gunakan preset **Next.js**, root direktori proyek, Node.js **26.x**, dan branch produksi `main`. Biarkan perintah instalasi dan build mengikuti preset.
 3. Tambahkan variabel berikut ke environment **Production**, lalu pilih **Deploy**. Jika variabel baru ditambahkan setelah build pertama, jalankan **Redeploy**.
 
-| Variabel | Nilai produksi |
-| --- | --- |
-| `SITE_URL` | Opsional jika memakai `https://familinet.vercel.app`. Isi dengan origin HTTPS tanpa path jika memakai domain produksi lain. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Nomor resmi WhatsApp Familinet dalam format internasional, hanya angka, diawali `62` untuk nomor Indonesia. |
-| `ENABLE_EXPERIMENTAL_COREPACK` | `1`. Tambahkan juga ke **Preview** supaya Vercel memakai versi pnpm dari `package.json` untuk kedua environment. |
+| Variabel                       | Nilai produksi                                                                                                              |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`                     | Opsional jika memakai `https://familinet.vercel.app`. Isi dengan origin HTTPS tanpa path jika memakai domain produksi lain. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`  | Nomor resmi WhatsApp Familinet dalam format internasional, hanya angka, diawali `62` untuk nomor Indonesia.                 |
+| `ENABLE_EXPERIMENTAL_COREPACK` | `1`. Tambahkan juga ke **Preview** supaya Vercel memakai versi pnpm dari `package.json` untuk kedua environment.            |
+| `NEXT_PUBLIC_GA_ID`            | Opsional. Isi dengan Measurement ID Google Analytics, misalnya `G-XXXXXXXXXX`.                                              |
 
 Server development dan deployment Preview Vercel memakai `noindex`. Build produksi memakai canonical `https://familinet.vercel.app` secara default. Tanpa nomor WhatsApp resmi, CTA memakai nomor dummy. Sebelum peluncuran komersial, cek tarif voucher contoh di `lib/plans.ts` dan data teknisi di `lib/support.ts`. Setelah deploy, cek route utama, tombol WhatsApp, URL yang menghasilkan 404, serta `/robots.txt` dan `/sitemap.xml` di domain produksi. [Integrasi Git Vercel](https://vercel.com/docs/git) · [Variabel environment Vercel](https://vercel.com/docs/environment-variables) · [Package manager Vercel](https://vercel.com/docs/package-managers)

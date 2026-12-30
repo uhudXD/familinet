@@ -52,7 +52,7 @@ export function SubscriptionSteps() {
                 </span>
                 <Image
                   src={step.illustration}
-                  alt=""
+                  alt={`Ilustrasi langkah ${step.title}`}
                   width={320}
                   height={160}
                   className="h-auto w-full max-w-80 self-center"

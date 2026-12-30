@@ -96,7 +96,7 @@ export function Header() {
     <header className="pointer-events-none sticky top-0 z-40 flow-root h-16 md:h-24">
       <div
         data-scrolled={scrolled}
-        className="pointer-events-auto h-full border-b border-transparent transition-[height,margin,background-color,border-color,border-radius,backdrop-filter,box-shadow] duration-300 ease-in-out data-[scrolled=true]:border-border/60 data-[scrolled=true]:bg-background/70 data-[scrolled=true]:backdrop-blur-xl motion-reduce:transition-none max-md:data-[scrolled=true]:mx-2 max-md:data-[scrolled=true]:mt-1.5 max-md:data-[scrolled=true]:h-13 max-md:data-[scrolled=true]:rounded-2xl max-md:data-[scrolled=true]:border max-md:data-[scrolled=true]:shadow-sm md:data-[scrolled=true]:h-20"
+        className="pointer-events-auto h-full border-b border-transparent transition-[height,background-color,border-color,backdrop-filter] duration-300 ease-in-out data-[scrolled=true]:border-border/60 data-[scrolled=true]:bg-background/70 data-[scrolled=true]:backdrop-blur-xl motion-reduce:transition-none md:data-[scrolled=true]:h-20"
       >
         <div className="page-container flex h-full items-center gap-3 md:gap-6 lg:gap-10">
           <Link href="/" prefetch={false} className="shrink-0">

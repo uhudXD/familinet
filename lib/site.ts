@@ -23,7 +23,7 @@ export const siteIsIndexable =
 
 const pages = {
   "/": {
-    title: "Internet Rumah Terjangkau | Familinet",
+    title: "Internet Rumah Murah dan Terjangkau | Familinet",
     description:
       "Temukan paket internet rumah Familinet untuk seisi keluarga. Bandingkan kecepatan dan harga bulanan, lalu tanyakan ketersediaan pemasangan.",
   },
@@ -50,10 +50,10 @@ export function pageMetadata(path: keyof typeof pages): Metadata {
   const { title, description } = pages[path]
   const url = new URL(path, siteOrigin).href
   const image = {
-    url: new URL("/images/about-familinet.webp", siteOrigin).href,
-    width: 840,
-    height: 560,
-    alt: "Ilustrasi keluarga menggunakan internet rumah Familinet",
+    url: new URL("/images/familinet-social.png", siteOrigin).href,
+    width: 1200,
+    height: 900,
+    alt: "Familinet, sahabat koneksi keluarga dengan maskot rumah biru",
   }
 
   return {

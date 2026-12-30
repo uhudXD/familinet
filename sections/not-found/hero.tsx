@@ -10,7 +10,7 @@ export function NotFoundHero() {
       <div className="grid justify-items-center gap-4 rounded-3xl bg-muted/50 px-4 py-6 text-center sm:gap-6 sm:p-10">
         <Image
           src="/images/familinet-404.webp"
-          alt=""
+          alt="Ilustrasi router Wi-Fi mencari halaman Familinet"
           width={840}
           height={560}
           sizes="(min-width: 640px) 420px, calc(100vw - 64px)"

@@ -29,7 +29,7 @@ export function SupportHero() {
         </div>
         <Image
           src="/images/support/help-center.webp"
-          alt=""
+          alt="Ilustrasi pusat bantuan pelanggan Familinet"
           loading="eager"
           fetchPriority="high"
           width={840}

@@ -44,14 +44,14 @@ const voucherItems: PricingItem[] = voucherPlans.map((voucher) => {
   const url = new URL(whatsappUrl)
   url.searchParams.set(
     "text",
-    `Halo Familinet, saya ingin menanyakan tarif dan ketersediaan Voucher Wi-Fi ${voucher.duration}. Terima kasih.`
+    `Halo Familinet, saya ingin memesan Voucher Wi-Fi ${voucher.duration} seharga ${planPrice.format(voucher.price)} dengan masa berlaku ${voucher.expiry}. Terima kasih.`
   )
 
   return {
     ...voucher,
     name: `Voucher ${voucher.duration}`,
     description: `Akses Wi-Fi selama ${voucher.duration.toLowerCase()}`,
-    features: ["Akses Wi-Fi prabayar", "Tanpa tagihan bulanan"],
+    features: [`Masa berlaku: ${voucher.expiry}`, "Unlimited"],
     contactUrl: url.href,
   }
 })
@@ -263,7 +263,7 @@ export function Pricing({
         </h2>
         <p className="text-muted-foreground">
           {isVoucher
-            ? "Pilih durasi akses sesuai kebutuhan. Harga yang ditampilkan adalah contoh. Tanyakan tarif dan ketersediaan lewat WhatsApp."
+            ? "Pilih voucher sesuai durasi pemakaian dan masa berlaku yang Anda butuhkan."
             : "Bandingkan kecepatan dan pilih paket sesuai kebutuhan rumah."}
         </p>
       </div>

@@ -74,7 +74,7 @@ export function Faq() {
       <Image
         data-reveal
         src="/images/faq-support.svg"
-        alt=""
+        alt="Ilustrasi pusat bantuan Familinet"
         width={560}
         height={380}
         className="mx-auto h-auto w-full max-w-[35rem]"

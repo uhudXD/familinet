@@ -17,10 +17,9 @@ export const planPrice = new Intl.NumberFormat("id-ID", {
 export const plans: readonly InternetPlan[] = [
   {
     id: "home-basic",
-    name: "Home Basic",
-    label: "Ekonomis",
+    name: "Basic",
     speed: 10,
-    price: 175_000,
+    price: 185_000,
     features: [
       "Tanpa batas kuota",
       "Optimal untuk 1–5 perangkat",
@@ -29,11 +28,11 @@ export const plans: readonly InternetPlan[] = [
   },
   {
     id: "home-plus",
-    name: "Home Plus",
+    name: "Family",
     label: "Terbaik",
     featured: true,
     speed: 20,
-    price: 275_000,
+    price: 285_000,
     features: [
       "Tanpa batas kuota",
       "Optimal untuk 5–7 perangkat",
@@ -41,32 +40,22 @@ export const plans: readonly InternetPlan[] = [
     ],
   },
   {
-    id: "home-premium",
-    name: "Home Premium",
+    id: "platinum",
+    name: "Platinum",
     speed: 30,
-    price: 350_000,
+    price: 360_000,
     features: [
       "Tanpa batas kuota",
-      "Optimal untuk 8–15 perangkat",
+      "Optimal untuk 6–15 perangkat",
       "Dukungan penuh",
     ],
   },
-  {
-    id: "platinum",
-    name: "Platinum",
-    label: "Spesial",
-    speed: 50,
-    price: 500_000,
-    features: ["Tanpa batas kuota", "Masa aktif 1 bulan", "Dukungan penuh"],
-  },
 ]
 
-// Tarif contoh. Ganti dengan durasi dan harga resmi sebelum dipublikasikan.
 export const voucherPlans = [
-  { id: "2-jam", duration: "2 Jam", price: 2_000 },
-  { id: "6-jam", duration: "6 Jam", price: 3_000 },
-  { id: "1-hari", duration: "1 Hari", price: 5_000, featured: true },
-  { id: "3-hari", duration: "3 Hari", price: 12_000 },
-  { id: "7-hari", duration: "7 Hari", price: 20_000 },
-  { id: "30-hari", duration: "30 Hari", price: 60_000 },
+  { id: "3-jam", duration: "3 Jam", expiry: "1 hari", price: 2_000 },
+  { id: "6-jam", duration: "6 Jam", expiry: "1 hari", price: 3_000 },
+  { id: "12-jam", duration: "12 Jam", expiry: "1 hari", price: 5_000 },
+  { id: "7-hari", duration: "1 Minggu", expiry: "8 hari", price: 20_000, featured: true },
+  { id: "30-hari", duration: "30 Hari", expiry: "33 hari", price: 50_000 },
 ]

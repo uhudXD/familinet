@@ -13,7 +13,7 @@ export function PoweredBy({
     <div className="inline-flex items-center gap-2.5">
       <Image
         src="/logo/tln.svg"
-        alt=""
+        alt="Logo Timor Lintas Nusantara"
         width={24}
         height={25}
         loading={eager ? "eager" : "lazy"}

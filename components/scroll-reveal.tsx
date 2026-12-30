@@ -33,7 +33,6 @@ export function ScrollReveal({ scopeId }: { scopeId: string }) {
       section.querySelectorAll<HTMLElement>(revealSelector)
     )
     const pending = new Set<HTMLElement>()
-    const visibleTracks = new Set<HTMLElement>()
     const animations = new Map<
       HTMLElement,
       ReturnType<typeof import("motion/mini").animate>
@@ -69,17 +68,8 @@ export function ScrollReveal({ scopeId }: { scopeId: string }) {
 
         for (const entry of entries) {
           const target = entry.target as HTMLElement
-          if (target.hasAttribute("data-reveal-track")) {
-            if (!entry.isIntersecting) {
-              if (visibleTracks.delete(target)) prepare(target)
-              continue
-            }
-            if (visibleTracks.has(target)) continue
-            visibleTracks.add(target)
-          } else {
-            if (!entry.isIntersecting) continue
-            revealObserver.unobserve(target)
-          }
+          if (!entry.isIntersecting) continue
+          revealObserver.unobserve(target)
           visible.push(target)
         }
 
@@ -133,8 +123,7 @@ export function ScrollReveal({ scopeId }: { scopeId: string }) {
           prepareObserver.unobserve(entry.target)
 
           const target = entry.target as HTMLElement
-          const repeats = target.hasAttribute("data-reveal-track")
-          if (!repeats && entry.boundingClientRect.top < window.innerHeight)
+          if (entry.boundingClientRect.top < window.innerHeight)
             continue
 
           motion ??= import("motion/mini").catch(() => null)
@@ -146,7 +135,7 @@ export function ScrollReveal({ scopeId }: { scopeId: string }) {
               bounds.top >= window.innerHeight || bounds.bottom <= 0
             animate = library.animate
             if (offscreen) prepare(target)
-            if (offscreen || repeats) revealObserver.observe(target)
+            if (offscreen) revealObserver.observe(target)
           })
         }
       },

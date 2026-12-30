@@ -54,7 +54,7 @@ export function ClosingCta({ showPlans = false }: { showPlans?: boolean }) {
         <Image
           data-reveal
           src="/images/cta-wifi-home.svg"
-          alt=""
+          alt="Ilustrasi router Wi-Fi untuk pemasangan internet rumah"
           width={480}
           height={300}
           className="mx-auto h-auto w-full max-w-sm md:max-w-md"

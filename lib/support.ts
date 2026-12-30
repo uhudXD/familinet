@@ -4,27 +4,25 @@ export const supportWhatsAppUrl = `${whatsappUrl}?text=${encodeURIComponent(
   "Halo Familinet, saya ingin meminta bantuan terkait layanan internet."
 )}`
 
-export const supportProfilesAreExamples = true
 export const supportAvatarPlaceholder = "/images/support/avatar-placeholder.webp"
 
-export const supportTechnicians = [
+export const supportContacts = [
   {
-    name: "Ardi Pratama",
+    name: "Bujil",
     avatar: "",
-    whatsappNumber: "",
+    whatsappNumber: "6283167426723",
   },
   {
-    name: "Nisa Ramadhani",
+    name: "ADMIN",
     avatar: "",
-    whatsappNumber: "",
+    whatsappNumber: "6285281459626",
   },
   {
-    name: "Dimas Saputra",
+    name: "Dede",
     avatar: "",
-    whatsappNumber: "",
+    whatsappNumber: "6285117138453",
   },
 ]
-
 export const supportQuestions = [
   {
     id: "koneksi",

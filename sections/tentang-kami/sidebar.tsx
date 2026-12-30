@@ -12,9 +12,12 @@ export function AboutSidebar() {
       aria-label="Kontak dan mitra Familinet"
       className="grid gap-4 self-start lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1"
     >
-      <Card data-reveal className="space-y-5 p-5 sm:p-6">
+      <Card
+        data-reveal
+        className="space-y-5 border-primary bg-primary p-5 text-primary-foreground sm:p-6"
+      >
         <Image
-          src="/logo/familinet-underline.svg"
+          src="/logo/familinet-underline-white.svg"
           alt="Familinet"
           width={695}
           height={280}
@@ -26,17 +29,17 @@ export function AboutSidebar() {
         <dl className="grid gap-3 text-sm">
           <div>
             <dt className="font-medium">Alamat kantor</dt>
-            <dd className="mt-1 text-muted-foreground">Belum tersedia.</dd>
+            <dd className="mt-1 text-primary-foreground/90">Sumberjaya, Lampung Barat.</dd>
           </div>
           <div>
             <dt className="font-medium">Nomor telepon</dt>
-            <dd className="mt-1 text-muted-foreground">Belum tersedia.</dd>
+            <dd className="mt-1 text-primary-foreground/90">085281459626</dd>
           </div>
         </dl>
         <Link
           href="/bantuan"
           prefetch={false}
-          className={buttonVariants({ variant: "outline" })}
+          className={buttonVariants({ variant: "secondary" })}
         >
           Pusat Bantuan <ArrowRight aria-hidden="true" />
         </Link>

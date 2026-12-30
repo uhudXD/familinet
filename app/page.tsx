@@ -49,6 +49,11 @@ export default function Page() {
       >
         <Pricing />
       </Suspense>
+      <Suspense
+        fallback={<div aria-hidden="true" className="h-[29rem] md:h-[30rem]" />}
+      >
+        <Pricing variant="voucher" />
+      </Suspense>
       <Suspense>
         <SubscriptionSteps />
       </Suspense>

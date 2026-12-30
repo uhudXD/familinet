@@ -5,20 +5,20 @@ import { PoweredBy } from "@/components/powered-by"
 import { SectionLink } from "@/components/section-link"
 import { buttonVariants } from "@/components/ui/button"
 import { whatsappUrl } from "@/lib/whatsapp"
+import heroBanner from "@/public/images/familinet-malam-menonton.webp"
 import styles from "./hero.module.css"
 
 export function Hero() {
   return (
     <section className="page-container">
       <div
-        className={`relative isolate flex min-h-[32rem] items-end overflow-hidden rounded-3xl bg-foreground sm:min-h-[36rem] lg:min-h-[40rem] ${styles.banner}`}
+        className={`hero-image-reveal relative isolate flex min-h-[32rem] items-end overflow-hidden rounded-3xl sm:min-h-[36rem] lg:min-h-[40rem] ${styles.banner}`}
       >
-        <div className="absolute inset-0 -z-20 hero-image-reveal">
+        <div className="absolute inset-0 -z-20">
           <Image
-            src="/images/familinet-malam-menonton.webp"
-            alt=""
-            width={1600}
-            height={900}
+            src={heroBanner}
+            placeholder="blur"
+            alt="Keluarga menikmati internet rumah Familinet bersama router Wi-Fi"
             loading="eager"
             fetchPriority="high"
             sizes="(min-width: 1440px) 1392px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
@@ -31,12 +31,12 @@ export function Hero() {
         />
         <div className="flex max-w-2xl flex-col items-start gap-4 p-6 text-background sm:gap-5 sm:p-10 lg:p-14">
           <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-            Internet murah <br />
-            untuk seisi rumah.
+            Internet rumah <br />
+            untuk seisi keluarga.
           </h1>
           <p className="max-w-md text-base leading-relaxed text-background/90 sm:text-lg">
-            Dari kelas online hingga nonton bareng, pilih paket Familinet yang
-            sesuai dengan keseharian keluarga Anda.
+            Dari kelas online hingga nonton bareng, nikmati koneksi Familinet
+            yang mendukung aktivitas digital seluruh keluarga.
           </p>
           <PoweredBy eager />
           <div className="flex flex-wrap gap-2 sm:gap-3">

@@ -26,7 +26,7 @@ export function AboutHero() {
         </div>
         <Image
           src="/images/about-familinet.webp"
-          alt=""
+          alt="Ilustrasi keluarga menggunakan internet rumah Familinet"
           loading="eager"
           fetchPriority="high"
           width={840}

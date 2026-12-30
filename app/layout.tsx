@@ -4,6 +4,7 @@ import "./globals.css"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { siteIsIndexable } from "@/lib/site"
+import Script from "next/script"
 
 export const metadata: Metadata = {
   verification: {
@@ -27,6 +28,20 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', { anonymize_ip: true });`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   )
