@@ -17,7 +17,7 @@ export function AboutSidebar() {
         className="space-y-5 border-primary bg-primary p-5 text-primary-foreground sm:p-6"
       >
         <Image
-          src="/logo/familinet-underline-white.svg"
+          src="/logo/familinet-underline-white.webp"
           alt="Familinet"
           width={695}
           height={280}

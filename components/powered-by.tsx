@@ -12,7 +12,7 @@ export function PoweredBy({
   return (
     <div className="inline-flex items-center gap-2.5">
       <Image
-        src="/logo/tln.svg"
+        src="/logo/tln.webp"
         alt="Logo Timor Lintas Nusantara"
         width={24}
         height={25}

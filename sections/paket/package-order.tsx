@@ -25,7 +25,7 @@ export function PackageOrder() {
           WhatsApp agar tim Familinet bisa mengonfirmasi ketersediaannya.
         </p>
         <Image
-          src="/images/subscription/whatsapp.svg"
+          src="/images/subscription/whatsapp.webp"
           alt="Ilustrasi menghubungi Familinet melalui WhatsApp"
           width={320}
           height={160}

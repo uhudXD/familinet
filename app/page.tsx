@@ -20,7 +20,7 @@ export default function Page() {
               "@id": `${siteOrigin}/#organization`,
               name: "Familinet",
               url: `${siteOrigin}/`,
-              logo: `${siteOrigin}/logo/familinet-underline.svg`,
+              logo: `${siteOrigin}/logo/familinet-underline.webp`,
             },
             {
               "@type": "WebSite",

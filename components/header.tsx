@@ -101,7 +101,7 @@ export function Header() {
         <div className="page-container flex h-full items-center gap-3 md:gap-6 lg:gap-10">
           <Link href="/" prefetch={false} className="shrink-0">
             <Image
-              src="/logo/familinet-underline.svg"
+              src="/logo/familinet-underline.webp"
               alt="Familinet — Beranda"
               width={695}
               height={280}

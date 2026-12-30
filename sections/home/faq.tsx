@@ -73,7 +73,7 @@ export function Faq() {
       </div>
       <Image
         data-reveal
-        src="/images/faq-support.svg"
+        src="/images/faq-support.webp"
         alt="Ilustrasi pusat bantuan Familinet"
         width={560}
         height={380}

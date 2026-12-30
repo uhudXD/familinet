@@ -7,21 +7,21 @@ import { SubscriptionForm } from "@/sections/home/subscription-form"
 const steps = [
   {
     id: "paket",
-    illustration: "/images/subscription/pilih-paket.svg",
+    illustration: "/images/subscription/pilih-paket.webp",
     title: "Pilih paket",
     description:
       "Bandingkan kecepatan dan jumlah perangkat, lalu pilih paket yang sesuai dengan aktivitas di rumah.",
   },
   {
     id: "whatsapp",
-    illustration: "/images/subscription/whatsapp.svg",
+    illustration: "/images/subscription/whatsapp.webp",
     title: "Hubungi via WhatsApp",
     description:
       "Kirim nama paket pilihan dan alamat pemasangan. Tim Familinet akan mengonfirmasi ketersediaannya.",
   },
   {
     id: "pemasangan",
-    illustration: "/images/subscription/pemasangan.svg",
+    illustration: "/images/subscription/pemasangan.webp",
     title: "Jadwalkan pemasangan",
     description:
       "Setelah ketersediaan dikonfirmasi, sepakati hari dan jam pemasangan dengan tim Familinet.",
