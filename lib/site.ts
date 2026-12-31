@@ -43,9 +43,9 @@ const pages = {
       "Temukan solusi gangguan Wi-Fi, informasi tagihan dan pemasangan, serta cara menghubungi tim bantuan Familinet.",
   },
   "/reseller-voucher-wifi": {
-    title: "Jadi Reseller Voucher WiFi | Familinet",
+    title: "Reseller Voucher WiFi Familinet | Peluang Usaha Lokal",
     description:
-      "Punya warung, konter, atau kos? Jual voucher WiFi Familinet mulai Rp2.000. Tanyakan skema reseller dan cakupan hotspot lewat WhatsApp.",
+      "Tambah pilihan dagangan dan peluang penghasilan dengan menjadi reseller voucher WiFi Familinet. Cek pilihan voucher dan konsultasikan skema lewat WhatsApp.",
   },
 }
 

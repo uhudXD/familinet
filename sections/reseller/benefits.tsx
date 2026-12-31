@@ -1,4 +1,4 @@
-import { Coins, Repeat2, Store, WalletCards } from "lucide-react"
+import { Coins, PackagePlus, Repeat2, TrendingUp } from "lucide-react"
 
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { Card } from "@/components/ui/card"
@@ -6,27 +6,27 @@ import { Card } from "@/components/ui/card"
 const benefits = [
   {
     icon: Coins,
-    title: "Mulai dari Rp2.000",
+    title: "Harga Ramah di Kantong",
     description:
-      "Pilihan voucher dengan harga terjangkau untuk kebutuhan akses yang berbeda.",
+      "Voucher mulai dari Rp2.000, cocok untuk berbagai kebutuhan dan anggaran pelanggan.",
   },
   {
-    icon: WalletCards,
-    title: "Ringkas ditawarkan",
+    icon: PackagePlus,
+    title: "Praktis untuk Dijual",
     description:
-      "Tambah pilihan dagangan tanpa menambah barang besar yang perlu dipajang.",
+      "Tambah pilihan dagangan tanpa membutuhkan banyak ruang penyimpanan.",
   },
   {
     icon: Repeat2,
-    title: "Banyak pilihan durasi",
+    title: "Pilihan Voucher Beragam",
     description:
       "Tersedia akses dari 3 jam sampai 30 hari, pelanggan bisa memilih sesuai kebutuhannya.",
   },
   {
-    icon: Store,
-    title: "Cocok untuk usaha lokal",
+    icon: TrendingUp,
+    title: "Peluang Penghasilan Tambahan",
     description:
-      "Warung, konter pulsa, kos, dan kantin dapat menanyakan peluang kemitraan ini.",
+      "Manfaatkan usaha yang sudah Anda jalankan untuk membuka peluang penghasilan baru.",
   },
 ]
 
@@ -42,11 +42,11 @@ export function ResellerBenefits() {
           id="reseller-benefits-heading"
           className="text-3xl font-semibold tracking-tight sm:text-5xl"
         >
-          Kenapa asyik dijual?
+          Usaha Sederhana, Peluang Lebih Luas
         </h2>
         <p className="text-muted-foreground sm:text-lg">
-          Tambah pilihan layanan yang praktis untuk orang-orang di sekitar
-          tempat usahamu.
+          Jadikan kebutuhan internet sehari-hari sebagai peluang baru untuk
+          usaha Anda.
         </p>
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -68,13 +68,6 @@ export function ResellerBenefits() {
           </Card>
         ))}
       </div>
-      <p
-        data-reveal
-        className="mt-5 text-center text-sm text-muted-foreground"
-      >
-        Margin reseller, modal awal, dan sistem pembayaran dibicarakan langsung
-        sebelum bergabung.
-      </p>
       <ScrollReveal scopeId="kenapa-reseller" />
     </section>
   )

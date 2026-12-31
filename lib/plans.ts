@@ -56,9 +56,40 @@ export const plans: readonly InternetPlan[] = [
 ]
 
 export const voucherPlans = [
-  { id: "3-jam", duration: "3 Jam", expiry: "1 hari", price: 2_000 },
-  { id: "6-jam", duration: "6 Jam", expiry: "1 hari", price: 3_000 },
-  { id: "12-jam", duration: "12 Jam", expiry: "1 hari", price: 5_000 },
-  { id: "7-hari", duration: "1 Minggu", expiry: "8 hari", price: 20_000, featured: true },
-  { id: "30-hari", duration: "30 Hari", expiry: "33 hari", price: 50_000 },
+  {
+    id: "3-jam",
+    duration: "3 Jam",
+    expiry: "1 hari",
+    price: 2_000,
+    resellerDescription: "Pilihan hemat untuk akses singkat.",
+  },
+  {
+    id: "6-jam",
+    duration: "6 Jam",
+    expiry: "1 hari",
+    price: 3_000,
+    resellerDescription: "Akses lebih lama untuk aktivitas sehari-hari.",
+  },
+  {
+    id: "12-jam",
+    duration: "12 Jam",
+    expiry: "1 hari",
+    price: 5_000,
+    resellerDescription: "Pilihan praktis untuk berbagai aktivitas online.",
+  },
+  {
+    id: "7-hari",
+    duration: "1 Minggu",
+    expiry: "8 hari",
+    price: 20_000,
+    featured: true,
+    resellerDescription: "Akses internet untuk kebutuhan mingguan.",
+  },
+  {
+    id: "30-hari",
+    duration: "30 Hari",
+    expiry: "33 hari",
+    price: 50_000,
+    resellerDescription: "Pilihan akses untuk kebutuhan bulanan.",
+  },
 ]

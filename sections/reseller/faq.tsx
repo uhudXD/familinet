@@ -9,27 +9,39 @@ import {
 const questions = [
   {
     id: "wifi-sendiri",
-    question: "Harus punya WiFi sendiri?",
+    question: "Apakah harus memiliki jaringan WiFi sendiri?",
     answer:
-      "Kebutuhan koneksi dan alat bergantung pada cakupan hotspot di lokasi. Tim Familinet akan menjelaskan kebutuhan pemasangan setelah lokasi diperiksa.",
+      "Kebutuhan jaringan dan perangkat disesuaikan dengan cakupan hotspot di lokasi usaha Anda.",
   },
   {
-    id: "pembayaran",
-    question: "Bagaimana pembayaran voucher reseller?",
+    id: "modal",
+    question: "Berapa modal untuk menjadi reseller?",
     answer:
-      "Sistem pembayaran dan pembelian voucher dibicarakan langsung dengan tim Familinet sebelum kerja sama dimulai.",
+      "Informasi modal awal dan skema pembayaran dapat dikonsultasikan langsung dengan tim Familinet.",
+  },
+  {
+    id: "margin",
+    question: "Berapa margin yang bisa saya dapatkan?",
+    answer:
+      "Margin reseller akan dijelaskan oleh tim Familinet sebelum kerja sama dimulai.",
   },
   {
     id: "voucher-tidak-laku",
-    question: "Bagaimana kalau voucher tidak laku?",
+    question: "Bagaimana jika voucher belum terjual?",
     answer:
-      "Aturan penukaran atau pengembalian voucher perlu dikonfirmasi kepada tim Familinet sebelum mengambil voucher.",
+      "Ketentuan voucher yang belum terjual dapat dikonsultasikan sesuai skema kemitraan yang berlaku.",
   },
   {
     id: "bantuan-pembeli",
-    question: "Ke mana pembeli menghubungi jika sulit tersambung?",
+    question: "Bagaimana jika pelanggan mengalami kendala koneksi?",
     answer:
-      "Hubungi tim Familinet melalui WhatsApp. Nomor dan jam layanan bantuan dapat dikonfirmasi saat mendaftar.",
+      "Informasi mengenai bantuan teknis dan prosedur penanganan kendala akan dijelaskan oleh tim Familinet.",
+  },
+  {
+    id: "cakupan-hotspot",
+    question: "Bagaimana cara mengetahui cakupan hotspot?",
+    answer:
+      "Hubungi kami melalui WhatsApp dengan menyertakan lokasi usaha Anda untuk pengecekan cakupan.",
   },
 ]
 
@@ -45,11 +57,10 @@ export function ResellerFaq() {
           id="reseller-faq-heading"
           className="text-3xl font-semibold tracking-tight sm:text-5xl"
         >
-          Sering ditanya
+          Masih Penasaran?
         </h2>
         <p className="text-muted-foreground sm:text-lg">
-          Detail kerja sama bisa berbeda sesuai kondisi lokasi. Tanyakan dulu
-          sebelum mulai.
+          Kenali program reseller Familinet lebih dekat sebelum memulai.
         </p>
       </div>
       <Accordion

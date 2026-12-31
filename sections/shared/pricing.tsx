@@ -21,6 +21,7 @@ import { navigateToCurrentSection } from "@/components/section-link"
 import { buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { planPrice, plans, voucherPlans } from "@/lib/plans"
+import { resellerWhatsAppUrl } from "@/lib/reseller"
 import { cn } from "@/lib/utils"
 import { whatsappUrl } from "@/lib/whatsapp"
 import Link from "next/link"
@@ -29,6 +30,7 @@ type PricingItem = {
   id: string
   name: string
   description: string
+  resellerDescription?: string
   price: number
   label?: string
   featured?: boolean
@@ -101,16 +103,26 @@ export function Pricing({
   variant = "home",
   showResellerLink = true,
   showSpeedNote = false,
+  resellerMode = false,
 }: {
   orderSectionId?: string
   variant?: "home" | "voucher"
   showResellerLink?: boolean
   showSpeedNote?: boolean
+  resellerMode?: boolean
 }) {
   const isVoucher = variant === "voucher"
   const items = isVoucher ? voucherItems : homeItems
-  const sectionId = isVoucher ? "voucher" : "paket"
-  const headingId = isVoucher ? "voucher-heading" : "pricing-heading"
+  const sectionId = isVoucher
+    ? resellerMode
+      ? "reseller-voucher-pilihan"
+      : "voucher"
+    : "paket"
+  const headingId = resellerMode
+    ? "reseller-voucher-heading"
+    : isVoucher
+      ? "voucher-heading"
+      : "pricing-heading"
   const itemLabel = isVoucher ? "Voucher" : "Paket"
   const ItemIcon = isVoucher ? Ticket : Wifi
   const OrderIcon = isVoucher ? ArrowUpRight : ArrowRight
@@ -233,12 +245,18 @@ export function Pricing({
           id={headingId}
           className="text-3xl font-semibold tracking-tight sm:text-5xl"
         >
-          {isVoucher ? "Voucher Hotspot" : "Paket WiFi rumah"}
+          {resellerMode
+            ? "Pilihan Voucher WiFi"
+            : isVoucher
+              ? "Voucher Hotspot"
+              : "Paket WiFi rumah"}
         </h2>
         <p className="text-muted-foreground">
-          {isVoucher
-            ? "Butuh akses Wi-Fi sesuai durasi? Pilih voucher, lalu tanyakan cakupan hotspot dan cara aktivasi kepada tim Familinet."
-            : "Bandingkan kecepatan, harga bulanan, dan rekomendasi jumlah perangkat untuk memilih paket yang pas."}
+          {resellerMode
+            ? "Harga terjangkau, durasi sesuai kebutuhan. Hadirkan pilihan voucher internet dari beberapa jam hingga satu bulan."
+            : isVoucher
+              ? "Butuh akses Wi-Fi sesuai durasi? Pilih voucher, lalu tanyakan cakupan hotspot dan cara aktivasi kepada tim Familinet."
+              : "Bandingkan kecepatan, harga bulanan, dan rekomendasi jumlah perangkat untuk memilih paket yang pas."}
         </p>
       </div>
 
@@ -304,8 +322,16 @@ export function Pricing({
                     )}
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-xl font-semibold">{plan.name}</h3>
-                    <p className="text-muted-foreground">{plan.description}</p>
+                    <h3 className="text-xl font-semibold">
+                      {resellerMode
+                        ? plan.name.replace(/^Voucher /, "")
+                        : plan.name}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {resellerMode
+                        ? plan.resellerDescription ?? plan.description
+                        : plan.description}
+                    </p>
                   </div>
                   <p className="text-2xl font-semibold tracking-tight sm:text-3xl">
                     {planPrice.format(plan.price)}
@@ -325,20 +351,22 @@ export function Pricing({
                       </li>
                     ))}
                   </ul>
-                  <a
-                    data-order-link={isVoucher ? undefined : ""}
-                    className={buttonVariants()}
-                    aria-label={
-                      isVoucher
-                        ? `Tanya ${plan.name} lewat WhatsApp`
-                        : `Pesan ${plan.name}`
-                    }
-                    href={orderHref}
-                    target={isVoucher ? "_blank" : undefined}
-                    rel={isVoucher ? "noopener noreferrer" : undefined}
-                  >
-                    {orderLabel} <OrderIcon aria-hidden="true" />
-                  </a>
+                  {!resellerMode && (
+                    <a
+                      data-order-link={isVoucher ? undefined : ""}
+                      className={buttonVariants()}
+                      aria-label={
+                        isVoucher
+                          ? `Tanya ${plan.name} lewat WhatsApp`
+                          : `Pesan ${plan.name}`
+                      }
+                      href={orderHref}
+                      target={isVoucher ? "_blank" : undefined}
+                      rel={isVoucher ? "noopener noreferrer" : undefined}
+                    >
+                      {orderLabel} <OrderIcon aria-hidden="true" />
+                    </a>
+                  )}
                 </Card>
               </li>
             )
@@ -387,6 +415,22 @@ export function Pricing({
           </Link>
           .
         </p>
+      )}
+      {resellerMode && (
+        <div data-reveal className="mx-auto mt-6 max-w-xl space-y-3 text-center">
+          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Ingin mengetahui harga khusus reseller? Hubungi tim Familinet untuk
+            informasi skema kemitraan.
+          </p>
+          <a
+            href={resellerWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ size: "lg" })}
+          >
+            Tanya Harga Reseller <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
       )}
       <ScrollReveal scopeId={sectionId} />
     </section>

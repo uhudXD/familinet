@@ -1,8 +1,9 @@
-import { ArrowUpRight, Store } from "lucide-react"
+import { ArrowDown, ArrowUpRight, Store } from "lucide-react"
 import Image from "next/image"
 
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
+import { SectionLink } from "@/components/section-link"
 import { resellerWhatsAppUrl } from "@/lib/reseller"
 import banner from "@/public/images/familinet-reseller-hero.webp"
 
@@ -24,31 +25,45 @@ export function ResellerHero() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-t from-foreground via-foreground/85 via-45% to-transparent sm:bg-linear-to-r sm:from-foreground sm:via-foreground/85 sm:via-55% sm:to-transparent"
+          className="absolute inset-0 -z-10 bg-foreground/90 md:bg-transparent md:bg-linear-to-r md:from-foreground md:via-foreground/85 md:via-55% md:to-transparent"
         />
         <div className="hero-copy-reveal max-w-3xl space-y-5 p-6 text-background sm:p-10 lg:p-14">
           <Badge className="gap-1.5">
             <Store aria-hidden="true" data-icon="inline-start" />
-            Peluang usaha Familinet
+            Peluang Usaha Bersama Familinet
           </Badge>
           <h1
             id="reseller-heading"
             className="text-4xl leading-tight font-semibold tracking-tight sm:text-6xl"
           >
-            Jualan voucher WiFi bareng Familinet
+            Tambah Dagangan, Buka Peluang Penghasilan!
           </h1>
           <p className="max-w-2xl text-lg leading-relaxed text-background/85 sm:text-xl">
-            Punya warung, konter, atau kos? Tambah pilihan dagangan yang ringkas
-            dan bisa ditawarkan sesuai kebutuhan pelanggan.
+            Jadi reseller voucher WiFi Familinet dan hadirkan akses internet
+            terjangkau untuk pelanggan di sekitarmu. Cocok untuk warung, konter
+            pulsa, kos-kosan, dan berbagai usaha lokal.
           </p>
-          <a
-            href={resellerWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonVariants({ size: "lg" })}
-          >
-            Mau Jadi Reseller <ArrowUpRight aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={resellerWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ size: "lg" })}
+            >
+              Gabung Jadi Reseller <ArrowUpRight aria-hidden="true" />
+            </a>
+            <SectionLink
+              href="#reseller-voucher-pilihan"
+              className={buttonVariants({ variant: "secondary", size: "lg" })}
+            >
+              Lihat Pilihan Voucher <ArrowDown aria-hidden="true" />
+            </SectionLink>
+          </div>
+          <p className="text-sm font-medium text-background/85 sm:text-base">
+            Voucher mulai Rp2.000 <span aria-hidden="true">•</span> Pilihan
+            durasi beragam <span aria-hidden="true">•</span> Cocok untuk usaha
+            lokal
+          </p>
         </div>
       </div>
     </section>

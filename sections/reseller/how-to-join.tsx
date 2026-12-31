@@ -1,26 +1,28 @@
 import { ArrowUpRight, MapPinCheck, MessageCircle, TicketCheck } from "lucide-react"
 
 import { ScrollReveal } from "@/components/scroll-reveal"
+import { buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { resellerWhatsAppUrl } from "@/lib/reseller"
 
 const steps = [
   {
     icon: MessageCircle,
-    title: "Chat kami",
-    description: "Kirim nama dan lokasi tempat usahamu lewat WhatsApp.",
+    title: "Hubungi Kami",
+    description:
+      "Ceritakan jenis usaha dan lokasi Anda melalui WhatsApp.",
   },
   {
     icon: MapPinCheck,
-    title: "Cek cakupan hotspot",
+    title: "Kenali Skema Reseller",
     description:
-      "Tim Familinet akan membantu memastikan ketersediaan hotspot di lokasimu.",
+      "Tim Familinet membantu mengecek cakupan hotspot serta menjelaskan skema dan kebutuhan kemitraan.",
   },
   {
     icon: TicketCheck,
-    title: "Mulai jualan",
+    title: "Siap Mulai Jualan",
     description:
-      "Setelah skema kerja sama disepakati, ikuti arahan tim untuk mendapatkan voucher.",
+      "Setelah persyaratan terpenuhi dan kerja sama disepakati, mulai tawarkan voucher Familinet kepada pelanggan Anda.",
   },
 ]
 
@@ -36,10 +38,10 @@ export function ResellerHowToJoin() {
           id="reseller-steps-heading"
           className="text-3xl font-semibold tracking-tight sm:text-5xl"
         >
-          Cara gabung
+          Mulai Jualan dalam 3 Langkah
         </h2>
         <p className="text-muted-foreground sm:text-lg">
-          Mulai dengan menanyakan ketersediaan dan skema reseller di lokasimu.
+          Perjalanan menjadi reseller Familinet dimulai dari satu percakapan.
         </p>
       </div>
       <ol className="mt-8 grid gap-4 md:grid-cols-3">
@@ -47,7 +49,7 @@ export function ResellerHowToJoin() {
           <li key={title} data-reveal>
             <Card className="h-full space-y-4 p-5 sm:p-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                Langkah {index + 1}
+                {String(index + 1).padStart(2, "0")}
               </span>
               <Icon aria-hidden="true" className="size-8 text-primary" />
               <div className="space-y-2">
@@ -65,9 +67,9 @@ export function ResellerHowToJoin() {
         href={resellerWhatsAppUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mx-auto mt-6 flex w-fit items-center gap-2 text-sm font-medium text-primary underline underline-offset-4"
+        className={buttonVariants({ size: "lg", className: "mx-auto mt-6 w-fit" })}
       >
-        Tanya cara bergabung <ArrowUpRight aria-hidden="true" className="size-4" />
+        Mulai Langkah Pertamamu <ArrowUpRight aria-hidden="true" />
       </a>
       <ScrollReveal scopeId="cara-jadi-reseller" />
     </section>

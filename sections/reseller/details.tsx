@@ -1,7 +1,7 @@
 import {
   BedDouble,
   Building2,
-  ClipboardList,
+  ArrowUpRight,
   Store,
   Smartphone,
   Utensils,
@@ -10,7 +10,9 @@ import {
 import Image from "next/image"
 
 import { ScrollReveal } from "@/components/scroll-reveal"
+import { buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { resellerWhatsAppUrl } from "@/lib/reseller"
 import mascot from "@/public/images/familinet-house-mascot.webp"
 
 const audiences = [
@@ -18,21 +20,14 @@ const audiences = [
   { icon: Smartphone, label: "Konter pulsa" },
   { icon: BedDouble, label: "Kos-kosan" },
   { icon: Utensils, label: "Kantin" },
-  { icon: Building2, label: "Tempat usaha" },
-  { icon: UsersRound, label: "Ruang berkumpul warga" },
-]
-
-const detailsToConfirm = [
-  "Cakupan hotspot di lokasi usaha",
-  "Margin, modal awal, dan cara pembayaran voucher",
-  "Koneksi atau alat yang dibutuhkan di lokasi",
-  "Persyaratan administrasi yang berlaku",
+  { icon: Building2, label: "Usaha lokal" },
+  { icon: UsersRound, label: "Lingkungan warga" },
 ]
 
 export function ResellerDetails() {
   return (
     <section
-      id="syarat-reseller"
+      id="tempat-usaha-reseller"
       aria-labelledby="reseller-details-heading"
       className="page-container"
     >
@@ -43,16 +38,16 @@ export function ResellerDetails() {
               id="reseller-details-heading"
               className="text-3xl font-semibold tracking-tight sm:text-5xl"
             >
-              Cocok buat siapa?
+              Tempat Usahamu Bisa Jadi Peluang Baru!
             </h2>
             <p className="text-muted-foreground sm:text-lg">
-              Buat tempat usaha atau ruang berkumpul yang sering didatangi
-              orang.
+              Manfaatkan lokasi dan pelanggan yang sudah ada untuk menawarkan
+              voucher WiFi Familinet.
             </p>
           </div>
 
           <Card data-reveal className="space-y-5 p-5 sm:p-7">
-            <h3 className="text-lg font-semibold">Bisa mulai dari tempat seperti:</h3>
+            <h3 className="text-lg font-semibold">Cocok untuk berbagai usaha lokal</h3>
             <ul className="grid gap-3 sm:grid-cols-2">
               {audiences.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-3">
@@ -65,27 +60,19 @@ export function ResellerDetails() {
             </ul>
           </Card>
 
-          <Card data-reveal className="space-y-4 p-5 sm:p-7">
-            <div className="flex items-center gap-3">
-              <ClipboardList aria-hidden="true" className="size-6 text-primary" />
-              <h3 className="text-lg font-semibold">Syarat yang perlu dicek</h3>
-            </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Tim Familinet akan mengonfirmasi detail ini sebelum kerja sama
-              dimulai.
+          <div data-reveal className="space-y-2">
+            <p className="text-sm text-muted-foreground sm:text-base">
+              Punya tempat usaha lainnya? Yuk, konsultasikan dengan kami!
             </p>
-            <ul className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-              {detailsToConfirm.map((detail) => (
-                <li key={detail} className="flex items-start gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
-                  />
-                  {detail}
-                </li>
-              ))}
-            </ul>
-          </Card>
+            <a
+              href={resellerWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: "link", className: "h-auto px-0" })}
+            >
+              Konsultasi lewat WhatsApp <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div
@@ -103,8 +90,8 @@ export function ResellerDetails() {
             className="h-auto w-full max-w-[30rem] drop-shadow-sm"
           />
           <p className="mt-2 max-w-sm text-center text-sm text-muted-foreground">
-            Warung, konter, kos, dan tempat berkumpul bisa menanyakan peluang
-            reseller di area masing-masing.
+            Usaha lokal seperti milikmu bisa membuka peluang baru bersama
+            Familinet.
           </p>
         </div>
       </div>
