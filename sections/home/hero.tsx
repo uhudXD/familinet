@@ -4,7 +4,6 @@ import Image from "next/image"
 import { PoweredBy } from "@/components/powered-by"
 import { SectionLink } from "@/components/section-link"
 import { buttonVariants } from "@/components/ui/button"
-import { whatsappUrl } from "@/lib/whatsapp"
 import heroBanner from "@/public/images/familinet-malam-menonton.webp"
 import styles from "./hero.module.css"
 
@@ -31,31 +30,29 @@ export function Hero() {
         />
         <div className="flex max-w-2xl flex-col items-start gap-4 p-6 text-background sm:gap-5 sm:p-10 lg:p-14">
           <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-            Internet rumah <br />
-            untuk seisi keluarga.
+            WiFi rumah tanpa
+            <br />
+            mikirin kuota.
           </h1>
           <p className="max-w-md text-base leading-relaxed text-background/90 sm:text-lg">
-            Dari kelas online hingga nonton bareng, nikmati koneksi Familinet
-            yang mendukung aktivitas digital seluruh keluarga.
+            Buat belajar, kerja, dan nonton. Mulai Rp185 ribu sebulan.
           </p>
           <PoweredBy eager />
           <div className="flex flex-wrap gap-2 sm:gap-3">
             <SectionLink
-              href="#paket"
+              href="#cara-berlangganan"
               className={buttonVariants({ size: "lg" })}
+            >
+              Cek Rumahku
+              <ArrowUpRight aria-hidden="true" />
+            </SectionLink>
+            <SectionLink
+              href="#paket"
+              className={buttonVariants({ variant: "secondary", size: "lg" })}
             >
               Lihat Paket
               <ArrowDown aria-hidden="true" />
             </SectionLink>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "secondary", size: "lg" })}
-            >
-              Hubungi Kami
-              <ArrowUpRight aria-hidden="true" />
-            </a>
           </div>
         </div>
       </div>

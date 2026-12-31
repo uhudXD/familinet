@@ -49,7 +49,7 @@ export default function Page() {
       <Suspense
         fallback={<div aria-hidden="true" className="h-[29rem] md:h-[30rem]" />}
       >
-        <Pricing />
+        <Pricing showSpeedNote />
       </Suspense>
       <Suspense
         fallback={<div aria-hidden="true" className="h-[29rem] md:h-[30rem]" />}

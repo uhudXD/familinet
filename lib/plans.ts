@@ -23,19 +23,21 @@ export const plans: readonly InternetPlan[] = [
     features: [
       "Tanpa batas kuota",
       "Optimal untuk 1–5 perangkat",
+      "Cocok untuk chat, browsing, dan belajar",
       "Dukungan penuh",
     ],
   },
   {
     id: "home-plus",
     name: "Family",
-    label: "Terbaik",
+    label: "Rekomendasi Kami",
     featured: true,
     speed: 20,
     price: 285_000,
     features: [
       "Tanpa batas kuota",
       "Optimal untuk 5–7 perangkat",
+      "Nyaman untuk streaming bersama",
       "Dukungan penuh",
     ],
   },
@@ -47,6 +49,7 @@ export const plans: readonly InternetPlan[] = [
     features: [
       "Tanpa batas kuota",
       "Optimal untuk 6–15 perangkat",
+      "Cocok untuk rumah dengan banyak aktivitas",
       "Dukungan penuh",
     ],
   },

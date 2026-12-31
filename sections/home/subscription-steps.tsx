@@ -10,14 +10,14 @@ const steps = [
     illustration: "/images/subscription/pilih-paket.webp",
     title: "Pilih paket",
     description:
-      "Bandingkan kecepatan dan jumlah perangkat, lalu pilih paket yang sesuai dengan aktivitas di rumah.",
+      "Bandingkan kecepatan dan jumlah perangkat, lalu pilih paket WiFi rumah sesuai aktivitas keluarga.",
   },
   {
     id: "whatsapp",
     illustration: "/images/subscription/whatsapp.webp",
     title: "Hubungi via WhatsApp",
     description:
-      "Kirim nama paket pilihan dan alamat pemasangan. Tim Familinet akan mengonfirmasi ketersediaannya.",
+      "Kirim nama paket dan alamat pemasangan. Tim Familinet akan membantu mengecek ketersediaan layanan.",
   },
   {
     id: "pemasangan",
@@ -40,7 +40,7 @@ export function SubscriptionSteps() {
         data-reveal
         className="text-center text-3xl font-semibold tracking-tight sm:text-5xl"
       >
-        Cara Berlangganan
+        Cara Berlangganan WiFi Familinet
       </h2>
       <ol className="mt-8 grid gap-4 md:grid-cols-3 md:items-center md:gap-6">
         {steps.map((step, index) => {

@@ -21,6 +21,7 @@ const links = [
   { href: "/", label: "Beranda" },
   { href: "/paket", label: "Paket" },
   { href: "/tentang-kami", label: "Tentang Kami" },
+  { href: "/reseller-voucher-wifi", label: "Jadi Reseller" },
 ]
 
 const helpLink = { href: "/bantuan", label: "Bantuan" }

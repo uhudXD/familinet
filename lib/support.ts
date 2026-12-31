@@ -26,13 +26,13 @@ export const supportContacts = [
 export const supportQuestions = [
   {
     id: "paket",
-    question: "Apa saja paket internet rumah Familinet dan berapa harganya?",
+    question: "Apakah WiFi rumah Familinet tanpa batas kuota?",
     answer:
-      "Tersedia Basic 10 Mbps seharga Rp185.000 per bulan, Family 20 Mbps seharga Rp285.000 per bulan, dan Platinum 30 Mbps seharga Rp360.000 per bulan. Semua paket memiliki kuota tanpa batas. Hubungi Familinet untuk memastikan ketersediaan di alamat Anda.",
+      "Iya, semua paket internet rumah bulanan Familinet memiliki kuota tanpa batas: Basic 10 Mbps Rp185.000 per bulan, Family 20 Mbps Rp285.000 per bulan, dan Platinum 30 Mbps Rp360.000 per bulan. Hubungi Familinet untuk memastikan ketersediaan di alamat Anda.",
   },
   {
     id: "perangkat",
-    question: "Berapa banyak perangkat yang optimal untuk setiap paket?",
+    question: "Paket WiFi mana yang cocok untuk rumah saya?",
     answer:
       "Basic optimal untuk 1–5 perangkat, Family untuk 5–7 perangkat, dan Platinum untuk 6–15 perangkat. Kebutuhan sebenarnya dapat berbeda sesuai aktivitas dan kondisi jaringan di rumah.",
   },

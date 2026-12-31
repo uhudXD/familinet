@@ -23,9 +23,9 @@ export const siteIsIndexable =
 
 const pages = {
   "/": {
-    title: "Internet Rumah Murah dan Terjangkau | Familinet",
+    title: "WiFi Rumah Tanpa Batas Kuota Mulai Rp185 Ribu | Familinet",
     description:
-      "Temukan paket internet rumah Familinet untuk seisi keluarga. Bandingkan kecepatan dan harga bulanan, lalu tanyakan ketersediaan pemasangan.",
+      "WiFi rumah Familinet tanpa batas kuota mulai Rp185 ribu per bulan. Cek ketersediaan pemasangan di alamatmu melalui WhatsApp.",
   },
   "/paket": {
     title: "Paket Internet Rumah dan Voucher Wi-Fi | Familinet",
@@ -41,6 +41,11 @@ const pages = {
     title: "Pusat Bantuan | Familinet",
     description:
       "Temukan solusi gangguan Wi-Fi, informasi tagihan dan pemasangan, serta cara menghubungi tim bantuan Familinet.",
+  },
+  "/reseller-voucher-wifi": {
+    title: "Jadi Reseller Voucher WiFi | Familinet",
+    description:
+      "Punya warung, konter, atau kos? Jual voucher WiFi Familinet mulai Rp2.000. Tanyakan skema reseller dan cakupan hotspot lewat WhatsApp.",
   },
 }
 

@@ -1,8 +1,7 @@
 import {
-  Clock3,
-  Headset,
   Infinity as InfinityIcon,
-  Router,
+  MessagesSquare,
+  UsersRound,
 } from "lucide-react"
 
 import { ScrollReveal } from "@/components/scroll-reveal"
@@ -14,25 +13,19 @@ const reasons = [
     icon: InfinityIcon,
     title: "Kuota tanpa batas",
     description:
-      "Gunakan internet untuk belajar, bekerja, dan hiburan tanpa khawatir kuota bulanan habis.",
+      "Pakai untuk belajar, kerja, dan hiburan tanpa perlu menghitung sisa kuota.",
   },
   {
-    icon: Headset,
-    title: "Full support",
+    icon: UsersRound,
+    title: "Paketnya pas",
     description:
-      "Tim Familinet siap membantu Anda dari pertanyaan paket hingga proses pemasangan dan dukungan layanan.",
+      "Pilih Basic, Family, atau Platinum sesuai jumlah perangkat dan aktivitas di rumah.",
   },
   {
-    icon: Clock3,
-    title: "Paket rumahan dan voucher",
+    icon: MessagesSquare,
+    title: "Gampang dihubungi",
     description:
-      "Pilih internet bulanan untuk rumah atau voucher hotspot dengan durasi mulai 3 jam hingga 30 hari.",
-  },
-  {
-    icon: Router,
-    title: "Kapasitas sesuai jumlah perangkat",
-    description:
-      "Rekomendasi paket tersedia untuk 1–15 perangkat, dari Basic hingga Platinum.",
+      "Butuh bantuan soal paket, pemasangan, atau kendala layanan? Tim Familinet siap dihubungi lewat WhatsApp.",
   },
 ]
 
@@ -50,13 +43,13 @@ export function WhyFamilinet() {
             id="why-familinet-heading"
             className="text-3xl font-semibold tracking-tight sm:text-5xl"
           >
-            Internet rumah yang pas untuk keluarga
+            WiFi rumah yang pas untuk keluarga
           </h2>
           <p className="text-muted-foreground sm:text-lg">
-            Paket jelas, pilihan fleksibel, dan tim yang siap membantu.
+            Tanpa batas kuota, pilihan paket untuk berbagai kebutuhan, dan tim yang mudah dihubungi.
           </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {reasons.map(({ icon: Icon, title, description }) => (
             <Card
               key={title}

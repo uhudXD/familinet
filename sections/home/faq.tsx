@@ -24,7 +24,7 @@ export function Faq() {
           data-reveal-visible
           className="mb-8 max-w-lg text-3xl font-semibold tracking-tight sm:text-5xl"
         >
-          FAQ Paket Internet Rumah Familinet
+          Pertanyaan seputar WiFi rumah Familinet
         </h2>
 
         <Accordion

@@ -118,7 +118,7 @@ export function SubscriptionForm() {
     if (!plan || !address) return
 
     const message = [
-      "Halo Familinet, saya ingin menanyakan ketersediaan pemasangan internet.",
+      "Halo Familinet, saya ingin mengecek ketersediaan WiFi rumah.",
       "",
       `Paket: ${plan.name} (hingga ${plan.speed} Mbps)`,
       `Alamat pemasangan: ${address}`,
@@ -140,7 +140,7 @@ export function SubscriptionForm() {
     >
       <div className="grid gap-2">
         <label htmlFor={`${id}-plan`} className="text-sm font-medium">
-          Pilihan paket
+          Paket WiFi
         </label>
         <div className="relative">
           <select
@@ -188,7 +188,7 @@ export function SubscriptionForm() {
         type="submit"
         className={buttonVariants({ className: "justify-self-start" })}
       >
-        Chat WhatsApp <ArrowUpRight aria-hidden="true" />
+        Cek Ketersediaan via WhatsApp <ArrowUpRight aria-hidden="true" />
       </button>
     </form>
   )

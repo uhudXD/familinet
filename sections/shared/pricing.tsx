@@ -23,6 +23,7 @@ import { Card } from "@/components/ui/card"
 import { planPrice, plans, voucherPlans } from "@/lib/plans"
 import { cn } from "@/lib/utils"
 import { whatsappUrl } from "@/lib/whatsapp"
+import Link from "next/link"
 
 type PricingItem = {
   id: string
@@ -51,7 +52,7 @@ const voucherItems: PricingItem[] = voucherPlans.map((voucher) => {
     ...voucher,
     name: `Voucher ${voucher.duration}`,
     description: `Akses Wi-Fi selama ${voucher.duration.toLowerCase()}`,
-    features: [`Masa berlaku: ${voucher.expiry}`, "Unlimited"],
+    features: [`Masa berlaku: ${voucher.expiry}`],
     contactUrl: url.href,
   }
 })
@@ -98,9 +99,13 @@ function centerSlide(
 export function Pricing({
   orderSectionId = "cara-berlangganan",
   variant = "home",
+  showResellerLink = true,
+  showSpeedNote = false,
 }: {
   orderSectionId?: string
   variant?: "home" | "voucher"
+  showResellerLink?: boolean
+  showSpeedNote?: boolean
 }) {
   const isVoucher = variant === "voucher"
   const items = isVoucher ? voucherItems : homeItems
@@ -112,61 +117,34 @@ export function Pricing({
   const featuredIndex = items.findIndex((item) => item.featured)
   const initialIndex =
     featuredIndex < 0 ? Math.floor(items.length / 2) : featuredIndex
-  const loopBuffer = items.length > 1 ? Math.min(items.length, 2) : 0
-  const slides = [
-    ...items.slice(items.length - loopBuffer),
-    ...items,
-    ...items.slice(0, loopBuffer),
-  ]
   const trackRef = useRef<HTMLUListElement>(null)
   const dragRef = useRef<{ pointer: number; x: number; left: number } | null>(
     null
   )
-  const settleTimer = useRef<number | undefined>(undefined)
   const [activeIndex, setActiveIndex] = useState(initialIndex)
 
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
 
-    if (CSS.supports("scroll-initial-target", "nearest")) {
-      return () => window.clearTimeout(settleTimer.current)
-    }
+    if (CSS.supports("scroll-initial-target", "nearest")) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return
-        if (track.scrollLeft === 0)
-          centerSlide(track, loopBuffer + initialIndex, "instant")
+        if (track.scrollLeft === 0) {
+          centerSlide(track, initialIndex, "instant")
+        }
         observer.disconnect()
       },
       { rootMargin: "160px" }
     )
     observer.observe(track)
-    return () => {
-      observer.disconnect()
-      window.clearTimeout(settleTimer.current)
-    }
-  }, [initialIndex, loopBuffer])
-
-  function planIndex(slideIndex: number) {
-    return (slideIndex + items.length - loopBuffer) % items.length
-  }
-
-  function settleLoop(track: HTMLUListElement) {
-    if (dragRef.current || !loopBuffer) return
-
-    const index = centeredIndex(track)
-    const originalIndex = loopBuffer + planIndex(index)
-    if (index !== originalIndex) centerSlide(track, originalIndex, "instant")
-  }
+    return () => observer.disconnect()
+  }, [initialIndex])
 
   function syncScroll(track: HTMLUListElement) {
-    setActiveIndex(planIndex(centeredIndex(track)))
-    if ("onscrollend" in track) return
-
-    window.clearTimeout(settleTimer.current)
-    settleTimer.current = window.setTimeout(() => settleLoop(track), 150)
+    setActiveIndex(centeredIndex(track))
   }
 
   function goTo(index: number) {
@@ -181,12 +159,9 @@ export function Pricing({
   function moveBy(direction: number) {
     const track = trackRef.current
     if (!track) return
-    let index = centeredIndex(track)
-    if (index + direction < 0 || index + direction >= slides.length) {
-      index = loopBuffer + planIndex(index)
-      centerSlide(track, index, "instant")
-    }
-    goTo(index + direction)
+    const index = centeredIndex(track) + direction
+    if (index < 0 || index >= items.length) return
+    goTo(index)
   }
 
   function openOrder(event: MouseEvent<HTMLUListElement>) {
@@ -209,7 +184,8 @@ export function Pricing({
   }
 
   function startDrag(event: PointerEvent<HTMLUListElement>) {
-    if (event.pointerType !== "mouse" || event.button !== 0) return
+    if (event.pointerType !== "mouse" || event.button !== 0)
+      return
     if (event.target instanceof Element && event.target.closest("a, button"))
       return
 
@@ -242,8 +218,6 @@ export function Pricing({
     const index = centeredIndex(track)
     delete track.dataset.dragging
     goTo(index)
-    window.clearTimeout(settleTimer.current)
-    settleTimer.current = window.setTimeout(() => settleLoop(track), 150)
   }
 
   if (!items.length) return null
@@ -259,14 +233,20 @@ export function Pricing({
           id={headingId}
           className="text-3xl font-semibold tracking-tight sm:text-5xl"
         >
-          {isVoucher ? "Voucher Wi-Fi" : "Paket internet untuk rumah"}
+          {isVoucher ? "Voucher Hotspot" : "Paket WiFi rumah"}
         </h2>
         <p className="text-muted-foreground">
           {isVoucher
-            ? "Pilih voucher sesuai durasi pemakaian dan masa berlaku yang Anda butuhkan."
-            : "Bandingkan kecepatan dan pilih paket sesuai kebutuhan rumah."}
+            ? "Butuh akses Wi-Fi sesuai durasi? Pilih voucher, lalu tanyakan cakupan hotspot dan cara aktivasi kepada tim Familinet."
+            : "Bandingkan kecepatan, harga bulanan, dan rekomendasi jumlah perangkat untuk memilih paket yang pas."}
         </p>
       </div>
+
+      {!isVoucher && showSpeedNote && (
+        <p className="mt-1 text-center text-sm text-muted-foreground">
+          Kecepatan aktual dapat dipengaruhi perangkat, posisi router, dan kondisi jaringan.
+        </p>
+      )}
 
       <div className="@container mt-8">
         <ul
@@ -278,7 +258,6 @@ export function Pricing({
           tabIndex={0}
           className="flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain px-[calc((100cqw-var(--slide-width))/2)] py-5 outline-offset-2 [--slide-width:85cqw] data-[dragging=true]:cursor-grabbing data-[dragging=true]:snap-none data-[dragging=true]:select-none md:[--slide-width:30cqw] [&::-webkit-scrollbar]:hidden"
           onScroll={(event) => syncScroll(event.currentTarget)}
-          onScrollEnd={(event) => settleLoop(event.currentTarget)}
           onPointerDown={startDrag}
           onPointerMove={moveDrag}
           onPointerUp={endDrag}
@@ -292,23 +271,19 @@ export function Pricing({
             moveBy(event.key === "ArrowLeft" ? -1 : 1)
           }}
         >
-          {slides.map((plan, index) => {
-            const isCopy =
-              index < loopBuffer || index >= loopBuffer + items.length
-            const isActive = planIndex(index) === activeIndex
+          {items.map((plan, index) => {
+            const isActive = index === activeIndex
             const orderHref =
               plan.contactUrl ??
               `?paket=${encodeURIComponent(plan.id)}#${orderSectionId}`
             const orderLabel = isVoucher ? "Tanya Voucher" : "Pesan"
-            const Title = isCopy ? "p" : "h3"
 
             return (
               <li
-                key={`${index}-${plan.id}`}
-                aria-hidden={isCopy || undefined}
+                key={plan.id}
                 className={cn(
                   "flex w-(--slide-width) shrink-0 snap-center flex-col",
-                  index === loopBuffer + initialIndex &&
+                  index === initialIndex &&
                     "[scroll-initial-target:nearest]"
                 )}
               >
@@ -329,7 +304,7 @@ export function Pricing({
                     )}
                   </div>
                   <div className="space-y-1">
-                    <Title className="text-xl font-semibold">{plan.name}</Title>
+                    <h3 className="text-xl font-semibold">{plan.name}</h3>
                     <p className="text-muted-foreground">{plan.description}</p>
                   </div>
                   <p className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -350,47 +325,20 @@ export function Pricing({
                       </li>
                     ))}
                   </ul>
-                  {isCopy ? (
-                    <button
-                      type="button"
-                      tabIndex={-1}
-                      className={buttonVariants()}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => {
-                        if (isVoucher) {
-                          window.open(
-                            orderHref,
-                            "_blank",
-                            "noopener,noreferrer"
-                          )
-                          return
-                        }
-                        const destination = new URL(
-                          orderHref,
-                          window.location.href
-                        )
-                        if (!navigateToCurrentSection(destination))
-                          window.location.assign(destination)
-                      }}
-                    >
-                      {orderLabel} <OrderIcon aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <a
-                      data-order-link={isVoucher ? undefined : ""}
-                      className={buttonVariants()}
-                      aria-label={
-                        isVoucher
-                          ? `Tanya ${plan.name} lewat WhatsApp`
-                          : `Pesan ${plan.name}`
-                      }
-                      href={orderHref}
-                      target={isVoucher ? "_blank" : undefined}
-                      rel={isVoucher ? "noopener noreferrer" : undefined}
-                    >
-                      {orderLabel} <OrderIcon aria-hidden="true" />
-                    </a>
-                  )}
+                  <a
+                    data-order-link={isVoucher ? undefined : ""}
+                    className={buttonVariants()}
+                    aria-label={
+                      isVoucher
+                        ? `Tanya ${plan.name} lewat WhatsApp`
+                        : `Pesan ${plan.name}`
+                    }
+                    href={orderHref}
+                    target={isVoucher ? "_blank" : undefined}
+                    rel={isVoucher ? "noopener noreferrer" : undefined}
+                  >
+                    {orderLabel} <OrderIcon aria-hidden="true" />
+                  </a>
                 </Card>
               </li>
             )
@@ -398,12 +346,15 @@ export function Pricing({
         </ul>
       </div>
 
-      <div className="mt-5 flex items-center justify-center gap-4">
+      <div
+        data-reveal
+        className="mt-5 flex items-center justify-center gap-4"
+      >
         <button
           type="button"
           className={buttonVariants({ variant: "outline", size: "icon" })}
           aria-label={`${itemLabel} sebelumnya`}
-          disabled={!loopBuffer}
+          disabled={activeIndex === 0}
           onClick={() => moveBy(-1)}
         >
           <ArrowLeft aria-hidden="true" />
@@ -418,12 +369,25 @@ export function Pricing({
           type="button"
           className={buttonVariants({ variant: "outline", size: "icon" })}
           aria-label={`${itemLabel} berikutnya`}
-          disabled={!loopBuffer}
+          disabled={activeIndex === items.length - 1}
           onClick={() => moveBy(1)}
         >
           <ArrowRight aria-hidden="true" />
         </button>
       </div>
+      {isVoucher && showResellerLink && (
+        <p data-reveal className="mt-5 text-center text-sm text-muted-foreground">
+          Punya warung, konter, atau kos?{" "}
+          <Link
+            href="/reseller-voucher-wifi"
+            prefetch={false}
+            className="font-medium text-primary underline underline-offset-4"
+          >
+            Jadi reseller voucher WiFi
+          </Link>
+          .
+        </p>
+      )}
       <ScrollReveal scopeId={sectionId} />
     </section>
   )
