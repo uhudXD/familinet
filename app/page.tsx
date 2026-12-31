@@ -6,6 +6,7 @@ import { Faq } from "@/sections/home/faq"
 import { Hero } from "@/sections/home/hero"
 import { Pricing } from "@/sections/shared/pricing"
 import { SubscriptionSteps } from "@/sections/home/subscription-steps"
+import { WhyFamilinet } from "@/sections/home/why-familinet"
 
 export const metadata = pageMetadata("/")
 
@@ -44,6 +45,7 @@ export default function Page() {
         />
       )}
       <Hero />
+      <WhyFamilinet />
       <Suspense
         fallback={<div aria-hidden="true" className="h-[29rem] md:h-[30rem]" />}
       >

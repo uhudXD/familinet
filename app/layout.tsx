@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import "./globals.css"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
+import { WhatsAppWidget } from "@/components/whatsapp-widget"
 import { siteIsIndexable } from "@/lib/site"
 import Script from "next/script"
 
@@ -28,6 +29,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <WhatsAppWidget />
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <Script

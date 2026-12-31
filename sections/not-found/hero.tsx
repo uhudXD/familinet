@@ -7,12 +7,12 @@ import { buttonVariants } from "@/components/ui/button"
 export function NotFoundHero() {
   return (
     <section aria-labelledby="not-found-heading" className="page-container">
-      <div className="grid justify-items-center gap-4 rounded-3xl bg-muted/50 px-4 py-6 text-center sm:gap-6 sm:p-10">
+      <div className="grid justify-items-center gap-4 rounded-3xl px-4 py-6 text-center sm:gap-6 sm:p-10">
         <Image
-          src="/images/familinet-404.webp"
-          alt="Ilustrasi router Wi-Fi mencari halaman Familinet"
-          width={840}
-          height={560}
+          src="/images/familinet-404-mascot.webp"
+          alt="Maskot Familinet kebingungan di ujung jalan sambil melihat tanda tanya"
+          width={960}
+          height={640}
           sizes="(min-width: 640px) 420px, calc(100vw - 64px)"
           className="h-auto w-full max-w-[420px] hero-image-reveal rounded-2xl [--hero-reveal-radius:var(--radius-2xl)]"
         />
@@ -21,9 +21,6 @@ export function NotFoundHero() {
             id="not-found-heading"
             className="grid gap-2 text-2xl font-semibold tracking-tight sm:text-4xl"
           >
-            <span className="text-7xl leading-none font-bold text-primary sm:text-8xl lg:text-9xl">
-              404
-            </span>
             Halaman tidak ditemukan
           </h1>
           <p className="max-w-md leading-relaxed text-muted-foreground sm:text-lg">

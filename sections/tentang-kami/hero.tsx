@@ -25,12 +25,12 @@ export function AboutHero() {
           </Link>
         </div>
         <Image
-          src="/images/about-familinet.webp"
-          alt="Ilustrasi keluarga menggunakan internet rumah Familinet"
+          src="/images/about-familinet-mascot.webp"
+          alt="Maskot Familinet menyapa di antara rumah-rumah yang terhubung"
           loading="eager"
           fetchPriority="high"
-          width={840}
-          height={560}
+          width={900}
+          height={675}
           sizes="(min-width: 1440px) 650px, (min-width: 768px) 45vw, 90vw"
           className="h-auto w-full hero-image-reveal rounded-2xl [--hero-reveal-radius:var(--radius-2xl)]"
         />

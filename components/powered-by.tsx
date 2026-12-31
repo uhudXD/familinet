@@ -14,8 +14,8 @@ export function PoweredBy({
       <Image
         src="/logo/tln.webp"
         alt="Logo Timor Lintas Nusantara"
-        width={24}
-        height={25}
+        width={1000}
+        height={1056}
         loading={eager ? "eager" : "lazy"}
         className={cn("h-7 w-auto shrink-0", logoClassName)}
       />

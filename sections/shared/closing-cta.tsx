@@ -13,7 +13,7 @@ export function ClosingCta({ showPlans = false }: { showPlans?: boolean }) {
       aria-labelledby="closing-heading"
       className="page-container"
     >
-      <div className="grid items-center gap-6 rounded-3xl border border-primary bg-primary p-6 text-primary-foreground sm:p-10 md:grid-cols-2 lg:gap-12 lg:p-14">
+      <div className="grid items-center gap-6 rounded-3xl border border-border bg-cta-mesh p-6 text-foreground sm:p-10 md:grid-cols-2 lg:gap-12 lg:p-14">
         <div data-reveal className="max-w-xl space-y-3">
           <h2
             id="closing-heading"
@@ -30,7 +30,7 @@ export function ClosingCta({ showPlans = false }: { showPlans?: boolean }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonVariants({ variant: "secondary", size: "lg" })}
+              className={buttonVariants({ size: "lg" })}
             >
               {showPlans ? "Hubungi Langsung" : "Mulai Berlangganan"}
               <ArrowUpRight aria-hidden="true" />
@@ -43,7 +43,7 @@ export function ClosingCta({ showPlans = false }: { showPlans?: boolean }) {
                   variant: "ghost",
                   size: "lg",
                   className:
-                    "border-primary-foreground/50 hover:bg-primary-foreground/10 hover:text-primary-foreground",
+                    "border-primary/30 hover:bg-primary/10 hover:text-foreground",
                 })}
               >
                 Lihat Paket <ArrowRight aria-hidden="true" />
@@ -53,11 +53,11 @@ export function ClosingCta({ showPlans = false }: { showPlans?: boolean }) {
         </div>
         <Image
           data-reveal
-          src="/images/cta-wifi-home.webp"
-          alt="Ilustrasi router Wi-Fi untuk pemasangan internet rumah"
-          width={480}
-          height={300}
-          className="mx-auto h-auto w-full max-w-sm md:max-w-md"
+          src="/images/familinet-cta-mascot.webp"
+          alt="Maskot Familinet menyapa sambil mengarahkan tangan ke ajakan berlangganan"
+          width={600}
+          height={600}
+          className="mx-auto h-auto w-full max-w-xs sm:max-w-sm md:max-w-md"
         />
       </div>
       <ScrollReveal scopeId="mulai-berlangganan" />

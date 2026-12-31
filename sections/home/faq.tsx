@@ -8,27 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { whatsappUrl } from "@/lib/whatsapp"
-
-const questions = [
-  {
-    id: "biaya-pemasangan",
-    question: "Berapa biaya pemasangan?",
-    answer:
-      "Kirim alamat pemasangan dan paket pilihan lewat WhatsApp. Tim Familinet akan menginformasikan biaya yang berlaku sebelum Anda menyetujui jadwal pemasangan.",
-  },
-  {
-    id: "pembayaran",
-    question: "Bagaimana cara membayar tagihan bulanan?",
-    answer:
-      "Hubungi tim Familinet untuk mendapatkan informasi tagihan, tanggal jatuh tempo, dan metode pembayaran yang tersedia.",
-  },
-  {
-    id: "bantuan-teknis",
-    question: "Apa yang harus saya lakukan jika internet bermasalah?",
-    answer:
-      "Periksa apakah router menyala dan kabelnya terpasang. Jika gangguan berlanjut, kirim nama pelanggan, alamat pemasangan, dan waktu gangguan mulai terjadi lewat WhatsApp agar tim bisa membantu.",
-  },
-]
+import { supportQuestions } from "@/lib/support"
 
 export function Faq() {
   return (
@@ -44,14 +24,14 @@ export function Faq() {
           data-reveal-visible
           className="mb-8 max-w-lg text-3xl font-semibold tracking-tight sm:text-5xl"
         >
-          Pertanyaan yang sering diajukan
+          FAQ Paket Internet Rumah Familinet
         </h2>
 
         <Accordion
-          defaultValue={questions.slice(0, 1).map(({ id }) => id)}
+          defaultValue={supportQuestions.slice(0, 1).map(({ id }) => id)}
           className="border-t border-border/70"
         >
-          {questions.map(({ id, question, answer }) => (
+          {supportQuestions.map(({ id, question, answer }) => (
             <AccordionItem key={id} value={id} data-reveal data-reveal-visible>
               <AccordionTrigger>{question}</AccordionTrigger>
               <AccordionContent>

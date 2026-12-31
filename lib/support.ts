@@ -25,33 +25,39 @@ export const supportContacts = [
 ]
 export const supportQuestions = [
   {
-    id: "koneksi",
-    question: "Apa yang bisa saya lakukan jika Wi-Fi tidak tersambung?",
+    id: "paket",
+    question: "Apa saja paket internet rumah Familinet dan berapa harganya?",
     answer:
-      "Periksa apakah router menyala dan kabel terpasang dengan baik. Matikan router, tunggu sekitar 30 detik, lalu nyalakan kembali. Jika masih bermasalah, hubungi tim bantuan dan sertakan warna atau kondisi lampu indikator router.",
+      "Tersedia Basic 10 Mbps seharga Rp185.000 per bulan, Family 20 Mbps seharga Rp285.000 per bulan, dan Platinum 30 Mbps seharga Rp360.000 per bulan. Semua paket memiliki kuota tanpa batas. Hubungi Familinet untuk memastikan ketersediaan di alamat Anda.",
   },
   {
-    id: "kecepatan",
-    question: "Kenapa koneksi Wi-Fi terasa lambat?",
+    id: "perangkat",
+    question: "Berapa banyak perangkat yang optimal untuk setiap paket?",
     answer:
-      "Coba gunakan Wi-Fi lebih dekat ke router dan hentikan unduhan besar di perangkat lain. Jika koneksi tetap lambat, beri tahu tim bantuan kapan gangguan mulai terjadi dan berapa perangkat yang terdampak.",
+      "Basic optimal untuk 1–5 perangkat, Family untuk 5–7 perangkat, dan Platinum untuk 6–15 perangkat. Kebutuhan sebenarnya dapat berbeda sesuai aktivitas dan kondisi jaringan di rumah.",
   },
   {
-    id: "tagihan",
-    question: "Bagaimana cara memeriksa tagihan dan pembayaran?",
+    id: "biaya-pemasangan",
+    question: "Berapa biaya pemasangan internet rumah?",
     answer:
-      "Hubungi tim bantuan lewat WhatsApp dan siapkan nama pelanggan atau nomor pelanggan jika ada. Tim bantuan dapat membantu memeriksa tagihan dan mengonfirmasi cara pembayaran.",
+      "Biaya pemasangan dikonfirmasi oleh tim Familinet setelah alamat dan ketersediaan layanan diperiksa. Kirim alamat pemasangan melalui WhatsApp untuk mendapatkan rincian sebelum menyetujui jadwal.",
   },
   {
     id: "pemasangan",
-    question: "Bagaimana cara menanyakan biaya dan jadwal pemasangan?",
+    question: "Bagaimana cara mendaftar dan menjadwalkan pemasangan?",
     answer:
-      "Kirim alamat pemasangan dan paket yang kamu minati melalui WhatsApp. Tim Familinet akan mengonfirmasi ketersediaan layanan, biaya pemasangan, dan pilihan jadwal.",
+      "Pilih paket, lalu kirim nama paket dan alamat pemasangan melalui WhatsApp. Setelah ketersediaan dikonfirmasi, sepakati jadwal pemasangan dengan tim Familinet.",
   },
   {
-    id: "lapor",
-    question: "Informasi apa yang perlu saya kirim saat melaporkan gangguan?",
+    id: "pembayaran",
+    question: "Bagaimana cara membayar tagihan bulanan?",
     answer:
-      "Sertakan nama pelanggan, alamat pemasangan, waktu mulai gangguan, dan gejalanya. Jika memungkinkan, lampirkan foto lampu indikator router.",
+      "Hubungi tim Familinet untuk meminta rincian tagihan, tanggal pembayaran, dan metode pembayaran yang berlaku. Informasi tersebut dikonfirmasi langsung oleh tim.",
+  },
+  {
+    id: "bantuan-teknis",
+    question: "Apa yang perlu dilakukan jika Wi-Fi atau internet bermasalah?",
+    answer:
+      "Periksa daya router dan sambungan kabel, lalu mulai ulang router. Jika gangguan berlanjut, hubungi bantuan Familinet dengan menyertakan nama pelanggan, alamat pemasangan, waktu gangguan, dan kondisi lampu router.",
   },
 ]

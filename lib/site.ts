@@ -51,8 +51,8 @@ export function pageMetadata(path: keyof typeof pages): Metadata {
   const url = new URL(path, siteOrigin).href
   const image = {
     url: new URL("/images/familinet-social.webp", siteOrigin).href,
-    width: 1200,
-    height: 900,
+    width: 1080,
+    height: 1080,
     alt: "Familinet, sahabat koneksi keluarga dengan maskot rumah biru",
   }
 
