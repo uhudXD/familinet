@@ -20,6 +20,7 @@ const Sheet = dynamic(
 const links = [
   { href: "/", label: "Beranda" },
   { href: "/paket", label: "Paket" },
+  { href: "/area-layanan", label: "Area Layanan" },
   { href: "/tentang-kami", label: "Tentang Kami" },
   { href: "/reseller-voucher-wifi", label: "Jadi Reseller" },
 ]

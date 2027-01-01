@@ -8,6 +8,7 @@ import { whatsappUrl } from "@/lib/whatsapp"
 
 const links = [
   { href: "/paket", label: "Paket" },
+  { href: "/area-layanan", label: "Area Layanan" },
   { href: "/tentang-kami", label: "Tentang Kami" },
   { href: "/reseller-voucher-wifi", label: "Jadi Reseller" },
   { href: "/bantuan", label: "Bantuan" },
